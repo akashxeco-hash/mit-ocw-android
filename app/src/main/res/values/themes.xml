@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.MITOCW" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand -->
+        <item name="colorPrimary">@color/mit_crimson</item>
+        <item name="colorPrimaryVariant">@color/mit_crimson_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/mit_charcoal</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Status & Navigation Bar -->
+        <item name="android:statusBarColor">@color/mit_crimson</item>
+        <item name="android:navigationBarColor">@color/mit_charcoal</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+
+        <!-- Background -->
+        <item name="android:windowBackground">@color/mit_surface</item>
+    </style>
+
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MIT Primary Brand Colors -->
+    <color name="mit_crimson">#A31F34</color>
+    <color name="mit_crimson_dark">#7E1526</color>
+    <color name="mit_crimson_light">#C42B43</color>
+    <color name="mit_charcoal">#1A1A1A</color>
+    <color name="mit_gray_dark">#333333</color>
+    <color name="mit_gray_medium">#6B7280</color>
+    <color name="mit_gray_light">#E5E7EB</color>
+    <color name="mit_surface">#FFFFFF</color>
+    <color name="mit_surface_variant">#F9FAFB</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+</resources>

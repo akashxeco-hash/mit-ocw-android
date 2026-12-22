@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MIT OCW</string>
+    <string name="offline_title">You\'re Offline</string>
+    <string name="offline_message">Unable to reach ocw.mit.edu. Check your internet connection and try again.</string>
+    <string name="retry">Retry</string>
+    <string name="exit_confirm_message">Press back again to exit MIT OCW</string>
+    <string name="download_started">Downloading %1$s…</string>
+    <string name="download_error">Unable to download file</string>
+    <string name="storage_permission_required">Storage permission is required to download files on this Android version.</string>
+</resources>
