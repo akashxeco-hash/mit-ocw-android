@@ -4,7 +4,9 @@ A fast, native-feeling Kotlin Android application wrapping [MIT OpenCourseWare](
 
 ## Download APK
 
-Go to the [**Releases**](../../releases/latest) page to download the latest installable Android APK (`MIT-OCW-v1.0.0.apk`).
+**[Download MIT-OCW-v1.0.0.apk (6.1 MB)](https://github.com/akashxeco-hash/mit-ocw-android/raw/main/releases/MIT-OCW-v1.0.0.apk)**
+
+You can also browse [`releases/MIT-OCW-v1.0.0.apk`](releases/MIT-OCW-v1.0.0.apk) directly in the repository or download automated builds from the **Actions** tab.
 
 ## Features
 
