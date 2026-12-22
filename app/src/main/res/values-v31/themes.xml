@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MITOCW" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/apple_action_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/apple_ink</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Seamless Pure Black behind status bar, cutout, and nav bar -->
+        <item name="android:windowBackground">@color/surface_black</item>
+        <item name="android:statusBarColor">@color/surface_black</item>
+        <item name="android:navigationBarColor">@color/surface_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+
+        <!-- Android 12+ Splash Screen with Official MIT Logo on pure black -->
+        <item name="android:windowSplashScreenBackground">@color/surface_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/surface_black</item>
+    </style>
+
+</resources>

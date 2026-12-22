@@ -1,31 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Root FrameLayout uses solid pure black (#000000) so the area behind the
+  status bar, display cutout, and navigation bar blends seamlessly into the
+  MIT OpenCourseWare black header bar with zero visible seam.
+  Do NOT set fitsSystemWindows="true" here; WindowInsets are applied in MainActivity.kt
+  so mainContent/offlineView stay inset while fullscreenVideoContainer stays true edge-to-edge.
+-->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mit_surface"
+    android:background="@color/surface_black"
     tools:context=".MainActivity">
 
-    <!-- Main Content Container -->
+    <!-- Main WebView Container (receives systemBars + displayCutout + ime padding) -->
     <LinearLayout
         android:id="@+id/mainContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/surface_black"
         android:orientation="vertical">
 
-        <!-- Sleek Top Horizontal Loading ProgressBar -->
+        <!-- Sleek Top Horizontal Loading ProgressBar (Apple Action Blue #0066CC) -->
         <ProgressBar
             android:id="@+id/progressBar"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="3dp"
+            android:layout_height="2dp"
             android:indeterminate="false"
             android:max="100"
             android:progress="0"
-            android:progressBackgroundTint="@color/mit_gray_light"
-            android:progressTint="@color/mit_crimson"
+            android:progressBackgroundTint="@color/apple_tile_dark"
+            android:progressTint="@color/apple_action_blue"
             android:visibility="gone" />
 
         <!-- Pull-to-Refresh wrapping WebView -->
@@ -33,7 +41,8 @@
             android:id="@+id/swipeRefresh"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:background="@color/apple_canvas">
 
             <WebView
                 android:id="@+id/webView"
@@ -44,31 +53,32 @@
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </LinearLayout>
 
-    <!-- Clean Offline Fallback Screen -->
+    <!-- Apple Design System Offline Fallback Screen (pure white gallery canvas, zero shadows) -->
     <LinearLayout
         android:id="@+id/offlineView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/mit_surface"
+        android:background="@color/apple_canvas"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="32dp"
         android:visibility="gone">
 
         <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
             android:contentDescription="@string/offline_title"
-            android:src="@android:drawable/stat_notify_error"
-            app:tint="@color/mit_crimson" />
+            android:src="@drawable/ic_launcher_monochrome"
+            app:tint="@color/apple_ink" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:letterSpacing="-0.02"
             android:text="@string/offline_title"
-            android:textColor="@color/mit_charcoal"
-            android:textSize="22sp"
+            android:textColor="@color/apple_ink"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <TextView
@@ -76,31 +86,37 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
-            android:lineSpacingMultiplier="1.35"
+            android:letterSpacing="-0.02"
+            android:lineSpacingMultiplier="1.4"
             android:maxWidth="300dp"
             android:text="@string/offline_message"
-            android:textColor="@color/mit_gray_medium"
-            android:textSize="15sp" />
+            android:textColor="@color/apple_ink_muted_48"
+            android:textSize="17sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/retryButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="44dp"
             android:layout_marginTop="28dp"
-            android:backgroundTint="@color/mit_crimson"
-            android:paddingHorizontal="28dp"
-            android:paddingVertical="12dp"
+            android:backgroundTint="@color/apple_action_blue"
+            android:elevation="0dp"
+            android:letterSpacing="-0.02"
+            android:paddingHorizontal="24dp"
+            android:stateListAnimator="@null"
             android:text="@string/retry"
+            android:textAllCaps="false"
             android:textColor="@color/white"
-            app:cornerRadius="24dp" />
+            android:textSize="17sp"
+            app:cornerRadius="9999dp"
+            app:elevation="0dp" />
     </LinearLayout>
 
-    <!-- Fullscreen Video CustomView Container (used by WebChromeClient) -->
+    <!-- Fullscreen Video CustomView Container (unpadded, true edge-to-edge) -->
     <FrameLayout
         android:id="@+id/fullscreenVideoContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/black"
+        android:background="@color/surface_black"
         android:visibility="gone" />
 
 </FrameLayout>

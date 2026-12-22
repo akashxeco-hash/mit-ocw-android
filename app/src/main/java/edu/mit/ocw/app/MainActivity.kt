@@ -31,6 +31,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -80,9 +81,14 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Enforce deterministic edge-to-edge layout across Android versions (incl. API 35+)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        configureSystemBarsAndInsets()
         requestNotificationPermissionIfNeeded()
         configureSwipeRefresh()
         configureWebView()
@@ -95,6 +101,33 @@ class MainActivity : AppCompatActivity() {
             val initialUrl = extractInitialUrl(intent)
             loadUrlWithConnectivityCheck(initialUrl)
         }
+    }
+
+    /**
+     * Applies status bar, display cutout, navigation bar, and IME insets to mainContent
+     * and offlineView so the WebView never overlaps system chrome in portrait or landscape.
+     * fullscreenVideoContainer remains unpadded for true edge-to-edge lecture video playback.
+     */
+    private fun configureSystemBarsAndInsets() {
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        controller.isAppearanceLightStatusBars = false
+        controller.isAppearanceLightNavigationBars = false
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.rootContainer) { _, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
+            )
+
+            // Keep WebView and offline view cleanly inside safe bounds
+            binding.mainContent.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            binding.offlineView.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+
+            windowInsets
+        }
+
+        ViewCompat.requestApplyInsets(binding.rootContainer)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -134,9 +167,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun configureSwipeRefresh() {
+        // Apple Design System: single Action Blue accent (#0066CC) + Near-Black Ink (#1D1D1F)
         binding.swipeRefresh.setColorSchemeColors(
-            ContextCompat.getColor(this, R.color.mit_crimson),
-            ContextCompat.getColor(this, R.color.mit_charcoal)
+            ContextCompat.getColor(this, R.color.apple_action_blue),
+            ContextCompat.getColor(this, R.color.apple_ink)
         )
         binding.swipeRefresh.setOnRefreshListener {
             if (isNetworkAvailable()) {
@@ -287,9 +321,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun openExternalUrl(uri: Uri) {
         try {
-            val crimson = ContextCompat.getColor(this, R.color.mit_crimson)
+            val black = ContextCompat.getColor(this, R.color.surface_black)
             val colorScheme = CustomTabColorSchemeParams.Builder()
-                .setToolbarColor(crimson)
+                .setToolbarColor(black)
                 .build()
 
             val customTabsIntent = CustomTabsIntent.Builder()
@@ -347,7 +381,6 @@ class MainActivity : AppCompatActivity() {
                 setNotificationVisibility(
                     DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
                 )
-                // Works seamlessly with Scoped Storage on Android 10+ and legacy storage on API <= 28
                 setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
                 setAllowedOverMetered(true)
                 setAllowedOverRoaming(false)
@@ -396,11 +429,12 @@ class MainActivity : AppCompatActivity() {
 
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         showSystemBars()
+        // Re-apply system bar & cutout padding so overlap never returns after exiting video
+        ViewCompat.requestApplyInsets(binding.rootContainer)
     }
 
     private fun hideSystemBars() {
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        WindowInsetsControllerCompat(window, binding.rootContainer).apply {
+        WindowInsetsControllerCompat(window, window.decorView).apply {
             hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -408,9 +442,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showSystemBars() {
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-        WindowInsetsControllerCompat(window, binding.rootContainer)
-            .show(WindowInsetsCompat.Type.systemBars())
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+            show(WindowInsetsCompat.Type.systemBars())
+        }
     }
 
     private inner class OcWebViewClient : WebViewClient() {
@@ -422,7 +458,6 @@ class MainActivity : AppCompatActivity() {
             val uri = request?.url ?: return false
             val scheme = uri.scheme?.lowercase()
 
-            // Handle mailto:, tel:, etc. via system intents
             if (scheme != "http" && scheme != "https") {
                 return try {
                     startActivity(Intent(Intent.ACTION_VIEW, uri))
@@ -432,7 +467,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            // Route internal MIT OCW links inside WebView; external links to Chrome Custom Tabs
             return if (isInternalOcwUrl(uri)) {
                 false
             } else {

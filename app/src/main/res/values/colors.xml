@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- MIT Primary Brand Colors -->
+    <!-- Apple Design System Tokens (DESIGN-apple-ok4gf4.md) -->
+    <color name="apple_action_blue">#0066CC</color>
+    <color name="apple_focus_blue">#0071E3</color>
+    <color name="apple_sky_blue">#2997FF</color>
+    <color name="apple_ink">#1D1D1F</color>
+    <color name="apple_ink_muted_80">#333333</color>
+    <color name="apple_ink_muted_48">#7A7A7A</color>
+    <color name="apple_divider_soft">#F0F0F0</color>
+    <color name="apple_hairline">#E0E0E0</color>
+    <color name="apple_canvas">#FFFFFF</color>
+    <color name="apple_parchment">#F5F5F7</color>
+    <color name="apple_pearl">#FAFAFC</color>
+    <color name="apple_tile_dark">#272729</color>
+    <color name="surface_black">#000000</color>
+
+    <!-- Official MIT Brand Accent -->
     <color name="mit_crimson">#A31F34</color>
-    <color name="mit_crimson_dark">#7E1526</color>
-    <color name="mit_crimson_light">#C42B43</color>
-    <color name="mit_charcoal">#1A1A1A</color>
-    <color name="mit_gray_dark">#333333</color>
-    <color name="mit_gray_medium">#6B7280</color>
-    <color name="mit_gray_light">#E5E7EB</color>
-    <color name="mit_surface">#FFFFFF</color>
-    <color name="mit_surface_variant">#F9FAFB</color>
-    <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
 </resources>
